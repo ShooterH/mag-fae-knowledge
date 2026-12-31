@@ -9,6 +9,7 @@
 
 [按任务查找](fae/index.md){ .md-button .md-button--primary }
 [建立知识体系](subjects/index.md){ .md-button }
+[磁学小课 · 互动实验](lessons/index.md){ .md-button }
 [查看来源规范](sources/index.md){ .md-button }
 
 <span class="kb-meta">首版 v0.2 · 2026-10-26 · 22 篇学科文章 · 30 条公开资料 + 1 本教材</span>

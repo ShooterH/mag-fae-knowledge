@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 280" width="560" height="280">
+<title>铝合金加工件</title>
+<defs><linearGradient id="metal"><stop stop-color="#536980"/><stop offset=".18" stop-color="#bacad8"/><stop offset=".34" stop-color="#f9fdff"/><stop offset=".56" stop-color="#91a5ba"/><stop offset=".9" stop-color="#44586d"/><stop offset="1" stop-color="#8399ac"/></linearGradient>
+<linearGradient id="top" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#bfd1de"/><stop offset="1" stop-color="#ecf5ff"/></linearGradient></defs>
+<rect width="560" height="280" rx="15" fill="#f3f7fb"/>
+<g font-family="sans-serif" font-size="16" fill="#233951" text-anchor="middle">
+<path d="M130 98 L226 41 H430 L334 98Z" fill="url(#top)"/><path d="M334 98 L430 41 V158 L334 215Z" fill="#8399ac"/><rect x="130" y="98" width="204" height="117" rx="3" fill="url(#metal)"/><ellipse cx="222" cy="70" rx="19" ry="9" fill="#546877" stroke="white"/><ellipse cx="335" cy="70" rx="19" ry="9" fill="#546877" stroke="white"/>
+<text x="280" y="260" font-size="14" fill="#52667e">铝合金加工件 · 示意图</text></g></svg>

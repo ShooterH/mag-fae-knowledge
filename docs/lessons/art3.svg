@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 280" width="560" height="280">
+<title>径向充磁磁钢与软磁屏蔽杯剖面</title>
+<defs><linearGradient id="metal"><stop stop-color="#536980"/><stop offset=".18" stop-color="#bacad8"/><stop offset=".34" stop-color="#f9fdff"/><stop offset=".56" stop-color="#91a5ba"/><stop offset=".9" stop-color="#44586d"/><stop offset="1" stop-color="#8399ac"/></linearGradient>
+<linearGradient id="top" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#bfd1de"/><stop offset="1" stop-color="#ecf5ff"/></linearGradient></defs>
+<rect width="560" height="280" rx="15" fill="#f3f7fb"/>
+<g font-family="sans-serif" font-size="16" fill="#233951" text-anchor="middle">
+<rect x="163" y="83" width="25" height="127" rx="3" fill="url(#metal)"/><rect x="372" y="83" width="25" height="127" rx="3" fill="url(#metal)"/><rect x="163" y="198" width="234" height="22" rx="3" fill="#516981"/><rect x="207" y="103" width="73" height="78" rx="3" fill="#e35b4c"/><rect x="280" y="103" width="73" height="78" rx="3" fill="#437ac3"/><rect x="210" y="34" width="140" height="26" rx="3" fill="#283e58"/><rect x="274" y="55" width="12" height="9" rx="3" fill="#df9637"/><g fill="white"><text x="280" y="53">磁编码器</text><text x="245" y="147">N</text><text x="315" y="147">S</text></g><path d="M175 151 H119 M280 82 H439 M336 167 L418 195 H456" fill="none" stroke="#536980" stroke-width="1"/><text x="80" y="156">屏蔽杯</text><text x="467" y="87">气隙</text><text x="482" y="200">磁钢</text>
+<text x="280" y="260" font-size="14" fill="#52667e">径向充磁磁钢与软磁屏蔽杯剖面 · 示意图</text></g></svg>

@@ -79,11 +79,13 @@ markdown_extensions:
 extra_css:
   - assets/vendor/katex/katex.min.css
   - assets/stylesheets/extra.css
+  - lessons/lab.css
 
 extra_javascript:
   - assets/vendor/katex/katex.min.js
   - assets/vendor/katex/contrib/auto-render.min.js
   - assets/javascripts/site.js
+  - lessons/lab.js
 
 extra:
   generator: false

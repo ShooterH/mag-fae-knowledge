@@ -1,0 +1,18 @@
+.md-typeset img.lesson-fig,.md-typeset img.lesson-art{display:block;margin:1.4em auto;width:100%;max-width:560px;border-radius:12px;background:#f3f7fb}
+.md-typeset img.lesson-fig{padding:12px;max-width:480px}
+.mag-lab{border:1px solid var(--md-default-fg-color--lightest);border-radius:14px;padding:1em;margin:1.4em 0;font-size:.9em;background:var(--md-code-bg-color)}
+.mag-lab label,.mag-lab button{cursor:pointer}
+.mag-lab input{accent-color:#168578;cursor:pointer}
+.mag-lab input[type=range]{display:block;width:100%;height:28px;margin:4px 0}
+.mag-lab strong,.mag-lab small span{float:right}
+.mag-lab small{display:block;margin-bottom:1em}
+.mag-lab fieldset{border:0;padding:0;margin:0}
+.mag-lab fieldset label{display:inline-flex;align-items:center;gap:.25em;margin:.4em .8em .4em 0}
+.mag-lab .readings{display:flex;gap:.5em;flex-wrap:wrap;margin:1em 0}
+.mag-lab .readings div{flex:1;text-align:center;background:var(--md-default-bg-color);padding:.7em .25em;border-radius:9px;min-width:5.6em}
+.mag-lab b{display:block;font-size:1.14em;font-variant-numeric:tabular-nums}
+.mag-lab .plot{text-align:center}
+.mag-lab .plot span{display:inline-block;border-left:8px solid;padding-left:.4em;margin:0 .6em;font-size:.88em}
+.mag-lab svg{display:block;width:100%;max-width:540px;margin:auto}
+.mag-lab button{color:var(--md-typeset-a-color);font-weight:600;padding:.4em}
+.mag-lab :focus-visible{outline:2px solid var(--md-accent-fg-color)}
