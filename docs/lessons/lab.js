@@ -3,6 +3,10 @@
   const colors = ['#2876cc','#cc532e','#078373'];
   const materials = [1,10,100,1000], magnets = [1.03,1.13,1.20];
   const specs = {
+    phase: [['两场夹角','°',0,360,1,90],['主场','mT',10,100,1,50],['干扰场','mT',0,5,.1,1]],
+    cup: [['单侧径向间隙 g','mm',0,1,.05,.2],['侧面露出高度 h','mm',0,2,.05,.5]],
+    timing: [['最快轴转速','rpm',100,3000,100,3000],['每步转角','°',.1,3,.1,1]],
+
     rotation: [['磁场角度','°',0,360,1,45]],
     error: [['主磁场','mT',10,100,5,50],['垂直干扰','mT',0,5,.05,1]],
     local: [['局部 H','A/m',0,2000,50,1000],materials],
@@ -47,12 +51,29 @@
     el.innerHTML = '<form>'+controls.join('')+'<div class="readings" aria-live="polite"></div><div class="plot"></div><button type="reset">恢复初值 ↺</button></form>';
     const form = el.querySelector('form');
     function render(){
-      const [a,b] = Array.from(form.querySelectorAll('input[type=range],input:checked'),(input,i)=>{
+      const [a,b,c] = Array.from(form.querySelectorAll('input[type=range],input:checked'),(input,i)=>{
         if(input.type==='range') input.previousElementSibling.textContent = input.value+' '+specs[kind][i][1];
         return +input.value;
       });
       let g='', results=[], legend=[];
-      if(kind==='rotation'){
+      if(kind==='phase'){
+        const angle=t=>Math.atan2(c*Math.sin(t*2*Math.PI),b+c*Math.cos(t*2*Math.PI))/rad;
+        const limit=Math.max(.1,Math.ceil(Math.asin(c/b)/rad*10)/10);
+        results=[['角度误差',angle(a/360),'°',3],['合成场',Math.hypot(b+c*Math.cos(a*rad),c*Math.sin(a*rad)),'mT',3]];
+        legend=['角度误差 (°)'];
+        g=graph([angle],-limit,limit,['0°','90°','180°','270°','360°'],a/360);
+      } else if(kind==='timing'){
+        results=[['单圈时间',60000/a,'ms'],['时间步',6e7*b/(360*a),'μs'],['每圈步数（向上取整）',Math.ceil(360/b),'步',0]];
+      } else if(kind==='cup'){
+        const left=104-55*a, right=370-left, top=58+34*b;
+        results=[['磁钢厚度',2,'mm'],['侧壁覆盖高度',2-b,'mm']];
+        g='<path d="M'+(left-9)+' '+top+' V146 H'+(right+9)+' V'+top+'" fill="none" stroke="#75889d" stroke-width="18"/>'+
+          '<path d="M104 58h81v68h-81Z" fill="#ce493e"/><path d="M185 58h81v68h-81Z" fill="#286cc4"/>'+
+          '<g style="color:white">'+label(138,96,'N')+label(232,96,'S')+'</g>'+
+          label(185,18,'固定芯片')+line(146,30,224,30,'#168578',8)+label(185,174,'软磁杯')+
+          line(left,top,104,top,colors[2],3)+label((left+104)/2,top-8,'g')+
+          line(332,58,332,top,colors[1],3)+line(323,58,341,58)+line(323,top,341,top)+label(352,(top+58)/2+4,'h');
+      } else if(kind==='rotation'){
         const x=50*Math.cos(a*rad), y=50*Math.sin(a*rad);
         results=[['Bx',x,'mT'],['By',y,'mT'],['Bxy',50,'mT']];
         legend=['Bx','By','Bxy'];
