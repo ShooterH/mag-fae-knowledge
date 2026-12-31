@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 520" width="880" height="520"> role="img" aria-labelledby="a01title a01desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 520" width="880" height="520" role="img" aria-labelledby="a01title a01desc">
   <title id="a01title">磁体、气隙与传感器中的 B、H、M 示意</title>
   <desc id="a01desc">左图为永磁体、气隙和 Hall 芯片三区域，标出磁化强度 M、退磁场 Hd 和磁通密度 B；右图为 T 与 G、mT 与 G、A/m 与 Oe 的单位换算阶梯。</desc>
   <defs>

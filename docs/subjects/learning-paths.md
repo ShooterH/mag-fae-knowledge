@@ -1,61 +1,42 @@
-# 学习路径
+# 按问题选学习路线
 
-学科体系现在有 22 篇正式文章。本页把它们组织成三条路线，避免初学者从第一页顺序读到材料参数就放弃，也避免有经验的工程师被迫重读基础。
+先选你手头的问题。每条路线都给出一个可检查的结果，点开各篇即可操作图示。
 
-每篇文章开头都写了“本篇回答、先修、预计阅读”，结尾有自测和工程出口。遇到具体客户问题时，可以从 [工作任务](../fae/index.md) 或[排障路径](../fae/troubleshooting.md)进入，再回链到对应原理。
+## 第一次接触磁编码器
 
-## 路线一：零基础快速建立全貌
+[磁场与磁通](field-and-measurement.md) → [探头与测量](magnetic-measurement.md) → [磁钢与安装](encoder-magnet-and-mounting.md) → [从磁场到角度](angle-sensing.md) → [机械角与电角度](motor-angle.md)
 
-适合刚接触磁编码器、需要在较短时间理解“磁体—磁场—传感器—角度—电机”主链的读者。跳过材料微观机理和高频软磁细节。
+用同一个旋转磁场解释探头的读数、芯片的角度和控制器的电角度。
 
-| 顺序 | 文章 | 读完能回答 | 时间 |
-| ---: | --- | --- | ---: |
-| 1 | [从磁场到材料响应：B、H、M、J 与磁通](field-and-measurement.md) | B 和 H 有什么区别？单位怎样换？为什么局部读数不是材料参数？ | 20 min |
-| 2 | [磁性从哪里来](magnetic-origin-and-classes.md) | 为什么铁、铁氧体能表现磁性？居里温度是什么？ | 15 min |
-| 3 | [磁畴与畴壁](magnetic-domains.md) | 一块宏观不显磁性的铁内部发生了什么？ | 15 min |
-| 4 | [技术磁化与磁滞回线](magnetization-and-hysteresis.md) | 怎样从回线读出 Br、Hc、Bs？软磁和永磁关注点为何相反？ | 25 min |
-| 5 | [永磁参数、退磁曲线与工作点](permanent-magnet-parameters.md) | 数据表的 Br 为什么不是气隙场？负载线怎样决定工作点？ | 30 min |
-| 6 | [从磁场到角度：信号链](angle-sensing.md) | Hall 与 MR 测什么？atan2 怎样得到 0–360°？ | 25 min |
-| 7 | [编码器磁体、充磁图形与安装几何](encoder-magnet-and-mounting.md) | 取向、充磁、气隙和偏心怎样改变角度信号？ | 30 min |
-| 8 | [极对数、机械角、电角度与编码器读数](motor-angle.md) | 机械转 30° 为何电角度是 210°？四个“角”分别指什么？ | 20 min |
+## 屏蔽杯加上后主场太弱
 
-**约 3 小时。** 如果只想理解选型讨论，这八篇足够建立共同语言；磁路、损耗和材料家族可以按需回补。
+[气隙与磁阻](magnetic-circuits.md) → [软磁材料的磁导率](soft-magnetic-parameters.md) → [磁滞回线](magnetization-and-hysteresis.md) → [金属软磁与叠片](soft-magnetic-materials.md) → [频率与损耗](loss-and-temperature.md)
 
-## 路线二：磁体与材料选型
+画出回磁路径，比较胶缝、饱和和转速的影响。再到[双编码器实战](../lessons/dual-encoder.md)检查串扰。
 
-适合负责磁体选型、来料验收、退磁和温度校核的工程师。重点是读曲线、判断工作点、区分材料家族，而不是芯片算法。
+## 换磁钢后，高温读数下降
 
-| 顺序 | 文章 | 读完能回答 | 时间 |
-| ---: | --- | --- | ---: |
-| 1 | [从磁场到材料响应](field-and-measurement.md) | B/H/M/J、Br/HcB/HcJ 的符号和单位 | 20 min |
-| 2 | [磁各向异性与磁致伸缩](anisotropy.md) | 易轴从哪来？装错方向会怎样？ | 20 min |
-| 3 | [磁通、磁阻与磁路](magnetic-circuits.md) | 气隙为什么常占磁阻主导？类比何时失效？ | 20 min |
-| 4 | [退磁场与形状效应](demagnetizing-field-and-shape.md) | 为什么同一牌号换形状就表现不同？ | 20 min |
-| 5 | [技术磁化与磁滞回线](magnetization-and-hysteresis.md) | 怎样看回线、读参数、比较软硬磁 | 25 min |
-| 6 | [反磁化与矫顽力](coercivity-mechanisms.md) | 形核、钉扎和转动怎样决定抗退磁能力？ | 20 min |
-| 7 | [永磁参数、退磁曲线与工作点](permanent-magnet-parameters.md) | 负载线、工作点、膝点和温度曲线族 | 30 min |
-| 8 | [永磁材料家族](permanent-magnets.md) | 铁氧体、AlNiCo、SmCo、NdFeB 如何取舍？ | 20 min |
-| 9 | [温度稳定性与退磁](magnet-stability-and-demagnetization.md) | 可逆、不可逆、永久损失怎样区分和验证？ | 25 min |
+[形状与退磁场](demagnetizing-field-and-shape.md) → [永磁体的工作点](permanent-magnet-parameters.md) → [永磁材料选型](permanent-magnets.md) → [温度与退磁](magnet-stability-and-demagnetization.md) → [反磁化与矫顽力](coercivity-mechanisms.md)
 
-**约 3.5 小时。** 需要软磁侧选材时，改读[软磁性能参数](soft-magnetic-parameters.md)→[金属软磁与非晶纳米晶](soft-magnetic-materials.md)→[软磁铁氧体](soft-ferrites.md)，并先读[动态磁化、损耗与温度](loss-and-temperature.md)。
+区分工作点变化和退磁，并列出冷却后要复测的项目。
 
-## 路线三：传感、误差与系统
+## 低速正常，高速时有角差
 
-适合做编码器方案、误差预算、现场角度异常分析的工程师。重点是信号链、几何、误差机理和输出定义。
+[磁电阻与周期](magnetoresistance.md) → [从磁场到角度](angle-sensing.md) → [角度误差与谐波](angle-error-mechanisms.md) → [机械角与电角度](motor-angle.md) → [采样与延迟](encoder-output-and-dynamics.md)
 
-| 顺序 | 文章 | 读完能回答 | 时间 |
-| ---: | --- | --- | ---: |
-| 1 | [从磁场到材料响应](field-and-measurement.md) | 统一场、单位和局部读数边界 | 20 min |
-| 2 | [磁通、磁阻与磁路](magnetic-circuits.md) | 磁体到气隙的集总估算 | 20 min |
-| 3 | [永磁参数、退磁曲线与工作点](permanent-magnet-parameters.md) | 磁体工作点与气隙场的区别 | 30 min |
-| 4 | [磁电阻效应：AMR、GMR 与 TMR](magnetoresistance.md) | 电阻为什么随场变化？三种机理差在哪？ | 25 min |
-| 5 | [从磁场到角度：信号链](angle-sensing.md) | 桥路、ADC、atan2、校准和场窗口 | 25 min |
-| 6 | [编码器磁体、充磁图形与安装几何](encoder-magnet-and-mounting.md) | 端轴/侧轴/离轴/多极环的场与公差 | 30 min |
-| 7 | [角度误差从哪里来](angle-error-mechanisms.md) | 偏置、幅值、正交与 1×/2×/p× 谐波 | 25 min |
-| 8 | [极对数、机械角、电角度与编码器读数](motor-angle.md) | 四个“角”和 p 倍误差放大 | 20 min |
-| 9 | [分辨率、采样、带宽与输出定义](encoder-output-and-dynamics.md) | 位数、延迟、滤波、回绕和协议 | 20 min |
+先检查静态信号轨迹，再把固定延迟换算为机械角和电角度。
 
-**约 3.5 小时。** 之后进入 [FAE 误差预算](../fae/error-budget.md)和[排障路径](../fae/troubleshooting.md)，把机理转成项目检查项。
+## 从微观理解磁性
+
+[磁矩与材料分类](magnetic-origin-and-classes.md) → [磁畴与畴壁](magnetic-domains.md) → [易轴与磁致伸缩](anisotropy.md) → [磁滞回线](magnetization-and-hysteresis.md) → [反磁化与矫顽力](coercivity-mechanisms.md)
+
+解释磁畴如何变化，以及撤去外场后为什么会有剩磁。
+
+## 比较高频磁芯
+
+[频率与损耗](loss-and-temperature.md) → [软磁材料的磁导率](soft-magnetic-parameters.md) → [金属软磁与叠片](soft-magnetic-materials.md) → [软磁铁氧体](soft-ferrites.md)
+
+区分磁滞和涡流，判断哪些材料数据必须在目标频率下查。
 
 ## 按问题反查
 

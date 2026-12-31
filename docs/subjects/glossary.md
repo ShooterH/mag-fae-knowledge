@@ -2,6 +2,10 @@
 
 本页统一学科文章中的符号、单位和常见中英文写法。遇到正文与数据手册符号不一致时，以**定义和单位**为准，不要只看字母。
 
+- 想知道 **B、H、M** 各自代表什么，先看[磁场与磁通](field-and-measurement.md)。
+- 分不清 **Br、HcB、HcJ**，对照[磁滞回线](magnetization-and-hysteresis.md)和[工作点](permanent-magnet-parameters.md)。
+- 遇到 **极对数、机械角、电角度**，试着转动[两只表盘](motor-angle.md)。
+
 ## 磁场与材料量
 
 | 符号 | 名称 | SI 单位 | 定义或常见写法 | 最容易混淆的地方 |

@@ -1,33 +1,35 @@
 title: 学科体系
 nav:
-  - 总览: index.md
-  - 学习路径: learning-paths.md
+  - 图解目录: index.md
+  - 学习路线: learning-paths.md
   - 术语与符号: glossary.md
-  - 磁学语言与物理图像:
-      - 磁场、材料响应与磁通: field-and-measurement.md
-      - 磁性起源与分类: magnetic-origin-and-classes.md
-      - 磁畴与畴壁: magnetic-domains.md
-      - 各向异性与磁致伸缩: anisotropy.md
-      - 磁通、磁阻与磁路: magnetic-circuits.md
-      - 退磁场与形状: demagnetizing-field-and-shape.md
-  - 磁化、曲线与动态行为:
-      - 技术磁化与磁滞: magnetization-and-hysteresis.md
-      - 磁测量: magnetic-measurement.md
-      - 反磁化与矫顽力: coercivity-mechanisms.md
-      - 动态磁化与损耗: loss-and-temperature.md
-  - 软磁与永磁材料:
-      - 软磁性能参数: soft-magnetic-parameters.md
-      - 金属软磁与非晶纳米晶: soft-magnetic-materials.md
-      - 软磁铁氧体: soft-ferrites.md
-      - 永磁参数与工作点: permanent-magnet-parameters.md
-      - 永磁材料家族: permanent-magnets.md
-      - 温度稳定性与退磁: magnet-stability-and-demagnetization.md
-  - 角度传感与系统:
-      - 磁电阻效应: magnetoresistance.md
-      - 磁场到角度: angle-sensing.md
-      - 编码器磁体与安装: encoder-magnet-and-mounting.md
-      - 角度误差机理: angle-error-mechanisms.md
-      - 机械角与电角度: motor-angle.md
-      - 分辨率、带宽与输出: encoder-output-and-dynamics.md
+  - 看懂磁场:
+      - "01 · 磁场与磁通": field-and-measurement.md
+      - "02 · 磁矩与材料分类": magnetic-origin-and-classes.md
+      - "03 · 磁畴与畴壁": magnetic-domains.md
+      - "04 · 易轴与磁致伸缩": anisotropy.md
+      - "05 · 气隙与磁阻": magnetic-circuits.md
+      - "06 · 形状与退磁场": demagnetizing-field-and-shape.md
+  - 读懂材料曲线:
+      - "07 · 磁滞回线": magnetization-and-hysteresis.md
+      - "08 · 探头与测量": magnetic-measurement.md
+      - "09 · 反磁化与矫顽力": coercivity-mechanisms.md
+      - "10 · 频率与损耗": loss-and-temperature.md
+  - 选择软磁件:
+      - "11 · 软磁材料的磁导率": soft-magnetic-parameters.md
+      - "12 · 金属软磁与叠片": soft-magnetic-materials.md
+      - "13 · 软磁铁氧体": soft-ferrites.md
+  - 选择磁钢:
+      - "14 · 永磁体的工作点": permanent-magnet-parameters.md
+      - "15 · 永磁材料选型": permanent-magnets.md
+      - "16 · 温度与退磁": magnet-stability-and-demagnetization.md
+  - 从磁场到角度:
+      - "17 · 磁电阻与周期": magnetoresistance.md
+      - "18 · 从磁场到角度": angle-sensing.md
+      - "19 · 磁钢与安装": encoder-magnet-and-mounting.md
+  - 定位系统误差:
+      - "20 · 角度误差与谐波": angle-error-mechanisms.md
+      - "21 · 机械角与电角度": motor-angle.md
+      - "22 · 采样与延迟": encoder-output-and-dynamics.md
   - 已归档:
       - 磁化与损耗（已拆分）: magnetization-and-loss.md

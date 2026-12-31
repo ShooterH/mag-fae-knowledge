@@ -13,32 +13,46 @@ sources:
   - MAT-01
 ---
 
-# 软磁铁氧体与高频磁芯
+# 高频磁芯为什么常用铁氧体？
 
-<div class="kb-status">
-<span>状态：草稿（待主智能体终审）</span><span>复核：2026-10-26</span><span>教材：第 9 章</span>
+<span class="subject-kicker">13 / 22　·　选择软磁件　/　软磁铁氧体</span>
+
+铁氧体像陶瓷，电流不容易在里面绕圈。交变磁通仍能激起感应电场，但在其他条件相同时，电阻率越高，涡流越小。
+
+## 把电阻率调到原来的十倍
+
+<div class="subject-demo" data-id="13" data-unit="倍" data-steps="">
+<div class="subject-frame"><img src="../assets/subjects/13.svg" alt="软磁铁氧体示意图，电阻率倍数取5倍"></div>
+<footer hidden>
+<label>电阻率倍数<b></b><input type="range" aria-label="电阻率倍数" min="1" max="20" step="1" value="5"></label>
+<div><output aria-live="polite"></output><button type="button">重置 ↺</button></div>
+</footer>
 </div>
 
-> 本篇回答：金属磁芯磁导率高、饱和也高，为什么高频磁芯反而常用电阻率高的铁氧体？
-> 先修：[《软磁性能参数》](soft-magnetic-parameters.md)、[《动态磁化、损耗与温度》](loss-and-temperature.md)；预计阅读 15 分钟。
+固定感应电动势和回路尺寸，电阻率增加十倍，回路电流和焦耳功率都降到原来的十分之一。图中用一个等效回路说明趋势，倍数不代表某两个牌号。
 
-## 先看一个现象
+电流难以流动并不意味着磁芯没有损耗。比较 MnZn 和 NiZn 时，在目标频率、温度、偏置和磁通摆幅下看损耗曲线，再检查饱和余量。
 
-把同一只 100 kHz 变压器分别装上金属磁芯和铁氧体磁芯，金属磁芯可能效率更低、温升更高；但把频率降到 50 Hz、功率做大，铁氧体又容易饱和。材料没有“绝对更好”，只有**在某个频率、磁通、偏置和温度组合下更合适**。
+### 用一个电流环估算
 
-## 一张图建立直觉
+电动势 $U$ 固定时，$I=U/R$，焦耳功率 $P=U^2/R$。电阻越大，这两项越小。实际磁芯包含许多分布式回路。
 
-<figure class="kb-figure" markdown>
+## 看懂软磁铁氧体
+
+<figure class="kb-figure" markdown="1">
 
 ![图 1：MnZn、NiZn 与六角铁氧体的典型使用频段](../assets/diagrams/subject-c03-soft-ferrites.svg)
 
-<figcaption>图 1 用对数频率轴示意教材表 9.1 给出的家族级典型范围：MnZn 约 1 kHz–5 MHz，NiZn 约 1 kHz–300 MHz，六角铁氧体约 300 MHz–1 GHz。范围有重叠，不能只按频率一个指标选材。</figcaption>
+<figcaption markdown="1">图 1 用对数频率轴示意教材表 9.1 给出的家族级典型范围：MnZn 约 1 kHz–5 MHz，NiZn 约 1 kHz–300 MHz，六角铁氧体约 300 MHz–1 GHz。范围有重叠，不能只按频率一个指标选材。</figcaption>
 
 </figure>
 
 铁氧体的关键优势不是“磁导率最高”，而是**电阻率高**。金属软磁的电阻率很低，交变磁通会在材料内部感应较大涡流；铁氧体的电阻率可以高出很多个数量级，因此在高频下涡流损耗更容易控制。代价是饱和磁通密度低、温度特性和机械脆性需要额外校核。
 
-## 概念：尖晶石、MnZn 与 NiZn
+## 原理与算例
+
+<details class="subject-section" markdown="1">
+<summary>概念：尖晶石、MnZn 与 NiZn</summary>
 
 软磁铁氧体通常由 $\mathrm{Fe_2O_3}$ 与二价金属氧化物组成，常见的是尖晶石结构的 MnZn 和 NiZn 铁氧体；更高频还有平面六角铁氧体。教材把三类材料的典型使用范围列在表 9.1 中 [BOOK-01，第 9 章书 p.226 / PDF p.235](../sources/book.md#BOOK-01)。
 
@@ -48,7 +62,10 @@ sources:
 
 需要强调：上表是**家族级典型范围**，不是某个牌号的保证。同一类 MnZn 里，高磁导率牌号、低损耗功率牌号、宽温牌号的曲线可以差很多。
 
-## 公式怎样使用：气隙改变有效磁导率
+</details>
+
+<details class="subject-section" markdown="1">
+<summary>公式怎样使用：气隙改变有效磁导率</summary>
 
 带小气隙磁芯的有效磁导率可近似为
 
@@ -74,13 +91,19 @@ $$
 
 气隙从 0.4 mm 增到 0.8 mm，$\mu_e$ 约减半。气隙的代价是有效磁导率下降、漏磁增加；收益是磁芯更难饱和、能储存更多能量、对材料 $\mu_i$ 的批次波动不那么敏感。这就是功率电感和变压器常开气隙的原因。若再给出匝数和截面积，可用 $L\approx\mu_0\mu_e N^2A/l_e$ 估算电感，但必须把气隙公差、边缘场和饱和一起考虑。
 
-## 损耗—温度曲线怎样读
+</details>
+
+<details class="subject-section" markdown="1">
+<summary>损耗—温度曲线怎样读</summary>
 
 铁氧体的损耗随频率、磁通摆幅、波形和温度变化。教材表 9.4 的功率损耗主要在 100 °C 下给出，并包含部分 500 kHz 的温度点；不同频率/磁通组合的 $P_v$ 必须逐项对照，这提醒我们：**比较损耗时必须同频、同磁通、同温度、同波形** [BOOK-01，§9.1 书 p.231 / PDF p.240](../sources/book.md#BOOK-01)。
 
 功率铁氧体常在某温度附近出现损耗最低点，但“最低损耗点”不等于“系统最优点”。绕组铜损、偏置、散热、磁芯体积和温升都会改变最优工作温度。数据表若只给 25 °C 或只给一个频率点，不能直接用于高温、大摆幅设计。
 
-## 选材：先问场景，再看材料
+</details>
+
+<details class="subject-section" markdown="1">
+<summary>选材：先问场景，再看材料</summary>
 
 | 场景 | 优先关注 | 常见选择倾向 |
 | --- | --- | --- |
@@ -92,15 +115,15 @@ $$
 
 EMI 磁芯和功率磁芯不能只凭外观互换。EMI 磁芯可能强调高频损耗和阻抗，功率磁芯强调低损耗和高 $B_s$；外形相同不代表曲线相同。
 
-## 常见误区
+</details>
+
+## 常见误区与自测
 
 !!! warning "四个常见错误"
     1. **只按频率选 MnZn/NiZn。** 还要看 $B_s$、偏置、损耗、温度、气隙和成本；频段范围本身有重叠。
     2. **认为铁氧体永不饱和。** 铁氧体 $B_s$ 明显低于金属软磁，大电流、大气隙或高温下仍会饱和。
     3. **把教材家族范围当成牌号保证。** 表 9.1 是家族级典型范围；具体牌号必须查原厂曲线和测试条件。
     4. **把最低损耗温度当成所有系统的最优点。** 铜损、散热、偏置和温升会改变最优温度。
-
-## 自测
 
 <details>
 <summary>自测 1：为什么高频常用铁氧体，而不是高 $B_s$ 的硅钢？</summary>
@@ -130,7 +153,10 @@ $s/l_e=0.02$，分母 $1+0.02\times2500=51$，$\mu_e\approx2500/51\approx49$。�
 
 </details>
 
-## 工程出口与适用边界
+## 延伸阅读
+
+<details class="subject-section" markdown="1">
+<summary>适用范围与相关问题</summary>
 
 - 参数定义与气隙估算回读[《软磁性能参数》](soft-magnetic-parameters.md)。
 - 损耗、频率和温度的通用机理见[《动态磁化、损耗与温度》](loss-and-temperature.md)。
@@ -138,8 +164,15 @@ $s/l_e=0.02$，分母 $1+0.02\times2500=51$，$\mu_e\approx2500/51\approx49$。�
 
 **适用边界：** 本篇只讲软磁铁氧体的家族定位与气隙估算，不给具体牌号保证。教材表 9.1 是家族级范围，表 9.4 是特定功率 MnZn 牌号在标定条件下的数据；实际设计必须使用目标牌号在目标频率、磁通、温度、偏置和波形下的曲线，并验证饱和与温升。
 
-## 来源与待确认项
+</details>
+
+<details class="subject-section" markdown="1">
+<summary>参考资料与待确认项</summary>
 
 - [BOOK-01](../sources/book.md#BOOK-01)：第 9 章软磁铁氧体；§9.1 MnZn、§9.2 NiZn、表 9.1 与表 9.4。
 - [MAT-01](../sources/vendor.md#MAT-01)：初始磁导率、有效磁导率、复磁导率与损耗定义。
 - 待确认：目标牌号的频率—损耗—温度曲线、$B_s(T)$、气隙公差、偏置下的 $\mu$ 与温升。
+
+</details>
+
+← [金属软磁与叠片](soft-magnetic-materials.md)　 · 　[目录](index.md)　 · 　[永磁体的工作点](permanent-magnet-parameters.md) →

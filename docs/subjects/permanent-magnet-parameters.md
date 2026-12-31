@@ -15,26 +15,39 @@ sources:
   - MEAS-01
 ---
 
-# 永磁参数、退磁曲线与工作点
+# 手册写着 1.2 T，磁钢工作时也有 1.2 T 吗？
 
-<div class="kb-status">
-<span>状态：草稿（待主智能体终审）</span><span>复核：2026-10-26</span><span>教材：第 10 章</span>
+<span class="subject-kicker">14 / 22　·　选择磁钢　/　永磁体的工作点</span>
+
+把磁钢能提供的 B 和外部磁路要求的 B 画在同一张图里。两条线相交处，磁钢和外部磁路才能同时满足各自的条件。
+
+## 移动负载线，盯住交点
+
+<div class="subject-demo" data-id="14" data-unit="" data-steps="">
+<div class="subject-frame"><img src="../assets/subjects/14.svg" alt="永磁体的工作点示意图，磁导系数 Pc取1"></div>
+<footer hidden>
+<label>磁导系数 Pc<b></b><input type="range" aria-label="磁导系数 Pc" min="0.1" max="5" step="0.1" value="1"></label>
+<div><output aria-live="polite"></output><button type="button">重置 ↺</button></div>
+</footer>
 </div>
 
-> 本篇回答：数据表写着 $B_r\approx1.2\ \mathrm{T}$，为什么芯片处的磁场不可能直接按 1.2 T 设计？
-> 先修：[《技术磁化与磁滞回线》](magnetization-and-hysteresis.md)、[《磁通、磁阻与磁路》](magnetic-circuits.md)、[《退磁场与形状效应》](demagnetizing-field-and-shape.md)；预计阅读 30 分钟。
+取剩磁 1.2 T、相对回复磁导率 1.05。横轴向左表示反向场增强。磁导系数越大，负载线越陡，交点越靠近剩磁。系数为 1 时，磁钢内部 B 约为 0.585 T。
 
-## 先看一个现象
+交点给出磁钢内部的平均状态。芯片和磁钢之间还有气隙、漏磁和截面变化。要评估退磁风险，需换用对应温度下带膝点的实际曲线。
 
-同一块烧结 NdFeB 磁体，数据表 $B_r$ 约 1.2 T。把它做成细长棒、薄片或装进带气隙的磁路，表面不同位置测到的场可以差很多；把磁体从磁路上拆下来，读数又会变。$B_r$ 是材料在闭合条件附近的剩磁，不是任意气隙、任意位置的磁通密度。要回答“芯片处到底有多少场”，必须先学会读**第二象限的退磁曲线、负载线和温度曲线族**。
+[配套实验 · 磁导率与工作点](../lessons/lesson-04.md)
 
-## 一张图建立直觉
+### 交点怎么算
 
-<figure class="kb-figure" markdown>
+把 $B=B_r+\mu_0\mu_\mathrm{rec}H$ 和负载线 $B=-\mu_0P_cH$ 联立，得 $B=B_rP_c/(P_c+\mu_\mathrm{rec})$。只在回复直线近似成立时使用。
+
+## 看懂永磁体的工作点
+
+<figure class="kb-figure" markdown="1">
 
 ![图 1：永磁体第二象限退磁曲线、负载线与工作点](../assets/diagrams/subject-c04-load-line.svg)
 
-<figcaption>图 1 在第二象限示意 B–H 与 J–H 曲线、两条不同斜率的负载线、工作点、Br、HcB、HcJ 和工作点能量矩形。图为教学示意，不对应实际牌号。</figcaption>
+<figcaption markdown="1">图 1 在第二象限示意 B–H 与 J–H 曲线、两条不同斜率的负载线、工作点、Br、HcB、HcJ 和工作点能量矩形。图为教学示意，不对应实际牌号。</figcaption>
 
 </figure>
 
@@ -44,7 +57,10 @@ sources:
 2. 橙色直线是**负载线**，由磁体形状、气隙和外部磁路决定；
 3. 两条线的交点是**工作点**，它才是这块磁体在这个结构里的实际 $B_m$、$H_m$。
 
-## 第二象限的符号约定：先定符号，再谈曲线
+## 原理与算例
+
+<details class="subject-section" markdown="1">
+<summary>第二象限的符号约定：先定符号，再谈曲线</summary>
 
 永磁体工作时，内部磁场方向与磁化方向相反，所以第二象限的磁场强度常写成负值：
 
@@ -60,7 +76,10 @@ $$
 
 因此第二象限里 $J>B$。这条关系是后面区分 $H_{cB}$ 与 $H_{cJ}$ 的基础。教材用 $B=\mu_0(M+H)$ 和退磁曲线说明两种矫顽力的差别 [BOOK-01，§10.2 书 p.248 起 / PDF p.257 起](../sources/book.md#BOOK-01)。
 
-## B–H 与 J–H：两条曲线回答不同问题
+</details>
+
+<details class="subject-section" markdown="1">
+<summary>B–H 与 J–H：两条曲线回答不同问题</summary>
 
 - **B–H（法向/表观曲线）**：描述“外部可观测的磁通密度”与反向场的关系。$B=0$ 处的反向场是 $H_{cB}$。
 - **J–H（内禀曲线）**：描述材料自身磁化还剩多少。$J=0$ 处的反向场是 $H_{cJ}$，更能反映抵抗本征退磁的能力。
@@ -73,7 +92,10 @@ $$
 
 教材还给出 $B=0$ 时 $\mu_0H_{cB}=-M\le M_s$，因此 $\mu_0H_{cB}\le B_r$ [BOOK-01，§10.2 书 p.249 / PDF p.258](../sources/book.md#BOOK-01)。这条关系适合做量级检查：如果某数据表声称 $H_{cB}$ 对应的 $\mu_0H_{cB}$ 大于 $B_r$，就要怀疑定义或单位。
 
-## 四个参数在图上在哪里
+</details>
+
+<details class="subject-section" markdown="1">
+<summary>四个参数在图上在哪里</summary>
 
 | 参数 | 图上定义 | 工程含义 |
 | --- | --- | --- |
@@ -84,7 +106,10 @@ $$
 
 $(BH)_{\max}$ 是材料曲线上的一个点，不是任意工作点的乘积。教材在理想矩形回线、$M_r=M_s$ 且 $H_{cJ}$ 足够大的条件下给出 $(BH)_{\max}=\mu_0M_s^2/4$ 的上限 [BOOK-01，§10.3 书 p.251 / PDF p.260](../sources/book.md#BOOK-01)。这个式子用来说明“为什么高 $M_s$ 与高 $H_{cJ}$ 都重要”，不能拿来给某个牌号“算”保证值。
 
-## 负载线和工作点：磁导系数的符号陷阱
+</details>
+
+<details class="subject-section" markdown="1">
+<summary>负载线和工作点：磁导系数的符号陷阱</summary>
 
 负载线经过原点，描述磁体形状与外部磁路允许的 $B$ 与 $|H|$ 比例。工程上定义磁导系数（负载线斜率）为
 
@@ -108,7 +133,10 @@ $$
 
 $N$ 由几何和磁化方向决定，不是材料常数。细长方向 $N$ 小，$P_c$ 大，工作点靠近 $B_r$、$|H_m|$ 小；薄片或大开路磁体 $N$ 大，$P_c$ 小，工作点向第二象限深处移动。气隙、相邻软磁件和外部反向场也会改变实际负载线。
 
-## 完整算例：从负载线求工作点
+</details>
+
+<details class="subject-section" markdown="1">
+<summary>完整算例：从负载线求工作点</summary>
 
 **教学假设（不对应任何牌号）**：某永磁体在工作温度下，第二象限的 B–H 曲线在 $|H|\le500\ \mathrm{kA/m}$ 内可近似为直线
 
@@ -159,7 +187,10 @@ $$
 
 **当 $P_c=0.5$**：公式会给出 $B_m=0.387\ \mathrm{T}$、$|H_m|\approx616\ \mathrm{kA/m}$。但 616 kA/m 已超过教学直线段 500 kA/m 的适用上限，**这个结果不能继续用于判断退磁安全**；真实曲线在膝点附近会弯曲，必须查该温度下的完整退磁曲线。
 
-## 形状、气隙和温度怎样移动工作点
+</details>
+
+<details class="subject-section" markdown="1">
+<summary>形状、气隙和温度怎样移动工作点</summary>
 
 - **形状**：长径比增大，沿长轴 $N$ 减小，$P_c$ 增大，工作点靠近 $B_r$；薄片沿厚度方向 $N$ 接近 1，$P_c$ 接近 0，$B_m$ 很小。
 - **气隙**：气隙增加通常使负载线变“平”（$P_c$ 减小），工作点向更深的第二象限移动，退磁风险增加。
@@ -168,19 +199,22 @@ $$
 
 PM-01 用图示说明：同一条低负载线在高温下可能越过膝点并产生不可逆损失，而高负载线磁体可以承受同样的温度变化 [PM-01](../sources/vendor.md#PM-01)。这也是“最高工作温度不是材料常数”的原因：它依赖形状、负载线、反向场和允许损失。
 
-## 从材料参数到气隙场：边界在哪里
+</details>
+
+<details class="subject-section" markdown="1">
+<summary>从材料参数到气隙场：边界在哪里</summary>
 
 $B_r$ 是材料参数；芯片处的 $B$ 是**几何、磁化分布、软磁件、气隙、漏磁和外部场共同作用的结果**。即使用有限元算出了工作点，也要用实测校准；单点表面场读数更不能反推出 $B_r$ 或 $H_{cJ}$ [MEAS-01](../sources/vendor.md#MEAS-01)。工程上应把“材料曲线校核”和“气隙场/角度验证”分成两步。
 
-## 常见误区
+</details>
+
+## 常见误区与自测
 
 !!! warning "四个常见错误"
     1. **把 $H_{cB}$ 和 $H_{cJ}$ 混用。** 前者是 $B=0$，后者是 $J=0$；数据表必须写清定义、温度和测试方法。
     2. **把 $B_r$ 当成气隙场。** $B_r$ 是材料在闭合条件附近的剩磁；开放磁体的表面场受 $P_c$、漏磁和几何影响。
     3. **只按 $B_r$ 判断抗退磁。** 高温、反向场和膝点位置由 $H_{cJ}$、曲线形状和负载线共同决定。
     4. **把“最高工作温度”当材料常数。** 同一牌号换形状、气隙或允许损失，允许温度就会变。
-
-## 自测
 
 <details>
 <summary>自测 1：按本篇教学直线（$B_r=1.20\ \mathrm{T}$、$\mu_r=1.05$），$P_c=3$ 时 $B_m$ 和 $|H_m|$ 是多少？</summary>
@@ -210,7 +244,10 @@ $B_m=3\times1.20/(3+1.05)=3.60/4.05\approx0.889\ \mathrm{T}$；$|H_m|=1.20/[4\pi
 
 </details>
 
-## 工程出口与适用边界
+## 延伸阅读
+
+<details class="subject-section" markdown="1">
+<summary>适用范围与相关问题</summary>
 
 - 温度、反向场和三类损失继续读[《温度稳定性与退磁》](magnet-stability-and-demagnetization.md)。
 - 材料家族与选材继续读[《永磁材料家族》](permanent-magnets.md)。
@@ -218,10 +255,17 @@ $B_m=3\times1.20/(3+1.05)=3.60/4.05\approx0.889\ \mathrm{T}$；$|H_m|=1.20/[4\pi
 
 **适用边界：** 本篇的教学直线只用于演示 $B_r$、$P_c$ 和 $B_m/H_m$ 的关系，不是任何牌号的退磁曲线，也不能用来求 $H_{cJ}$ 或判断膝点安全。实际校核必须使用目标温度下的 B–H 与 J–H 曲线、真实几何的负载线、最大反向场和允许损失；单点表面场不能替代材料曲线 [MEAS-01](../sources/vendor.md#MEAS-01)。
 
-## 来源与待确认项
+</details>
+
+<details class="subject-section" markdown="1">
+<summary>参考资料与待确认项</summary>
 
 - [BOOK-01](../sources/book.md#BOOK-01)：第 10 章永磁材料性能参数；§10.1 剩磁与磁导系数、§10.2 矫顽力、§10.3 最大磁能积、§10.4 稳定性。
 - [PM-01](../sources/vendor.md#PM-01)：负载线与温度共同决定不可逆损失；膝点与重新充磁。
 - [PM-02](../sources/vendor.md#PM-02)：负载线斜率符号约定、回复磁导率量级、温度与负载线对工作点的影响。
 - [MEAS-01](../sources/vendor.md#MEAS-01)：表面场、磁通与 B/J–H 曲线的测量边界。
 - 待确认：目标牌号在目标温度下的 B–H/J–H 曲线、膝点、最大反向场和真实几何的 $P_c$。
+
+</details>
+
+← [软磁铁氧体](soft-ferrites.md)　 · 　[目录](index.md)　 · 　[永磁材料选型](permanent-magnets.md) →

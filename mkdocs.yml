@@ -80,12 +80,14 @@ extra_css:
   - assets/vendor/katex/katex.min.css
   - assets/stylesheets/extra.css
   - lessons/lab.css
+  - subjects/explore.css
 
 extra_javascript:
   - assets/vendor/katex/katex.min.js
   - assets/vendor/katex/contrib/auto-render.min.js
   - assets/javascripts/site.js
   - lessons/lab.js
+  - subjects/explore.js
 
 extra:
   generator: false
